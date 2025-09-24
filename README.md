@@ -127,7 +127,7 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más det
 
 **Sebastian**
 - GitHub: [@Sebvstiann](https://github.com/Sebvstiann)
-- LinkedIn: [Tu perfil de LinkedIn]
+- LinkedIn: https://www.linkedin.com/in/sebastian-schafer-272046306/
 
 ## 🙏 Agradecimientos
 
