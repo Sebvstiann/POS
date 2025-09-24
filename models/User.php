@@ -35,5 +35,12 @@ class User {
         $stmt->execute([':username' => $username]);
         return $stmt->fetch();
     }
+
+    public function findByEmail($email) {
+        $sql = "SELECT * FROM users WHERE email = :email LIMIT 1";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute([':email' => $email]);
+        return $stmt->fetch();
+    }
 }
 ?>

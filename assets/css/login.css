@@ -1,0 +1,70 @@
+/* Login - tema oscuro centrado */
+:root {
+    --bg: #0f1115;
+    --panel: #13161b;
+    --panel-2: #0f1318;
+    --text: #e5e7eb;
+    --muted: #9aa3af;
+    --border: #1f2430;
+}
+
+body, input, button, select, textarea { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+
+body.login {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-wrap { width: 100%; max-width: 720px; padding: 24px; }
+
+.login-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    text-align: center;
+}
+
+.login-logo {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: #0c0f14; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px auto; font-size: 30px;
+}
+
+.login-title { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+.login-sub { color: var(--muted); margin-bottom: 22px; }
+
+.form-row { text-align: left; margin-bottom: 14px; }
+.form-row label { display: block; color: var(--muted); margin-bottom: 6px; }
+
+.input-dark {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.btn-dark {
+    width: 100%;
+    background: #3b3f46;
+    color: #d6d9de;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-dark:hover { background: #4a4f58; }
+
+.message { margin-top: 6px; color: #f87171; }
+

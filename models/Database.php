@@ -6,7 +6,7 @@ use PDOException;
 
 class Database {
     private $host = 'localhost';
-    private $db   = 'login_mvc';
+    private $db   = 'pos_db';
     private $user = 'root';
     private $pass = '';
     private $charset = 'utf8mb4';

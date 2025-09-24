@@ -1,0 +1,76 @@
+[2025-09-24 01:48:17] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\controllers\\UserController.php(12): Models\\Database::getInstance()\n#2 C:\\xampp\\htdocs\\POS\\index.php(596): Controllers\\UserController->__construct()\n#3 {main}"}
+[2025-09-24 01:48:20] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\controllers\\UserController.php(12): Models\\Database::getInstance()\n#2 C:\\xampp\\htdocs\\POS\\index.php(596): Controllers\\UserController->__construct()\n#3 {main}"}
+[2025-09-24 01:48:21] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\controllers\\UserController.php(12): Models\\Database::getInstance()\n#2 C:\\xampp\\htdocs\\POS\\index.php(596): Controllers\\UserController->__construct()\n#3 {main}"}
+[2025-09-24 01:48:23] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\controllers\\UserController.php(12): Models\\Database::getInstance()\n#2 C:\\xampp\\htdocs\\POS\\index.php(596): Controllers\\UserController->__construct()\n#3 {main}"}
+[2025-09-24 01:48:27] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\controllers\\UserController.php(12): Models\\Database::getInstance()\n#2 C:\\xampp\\htdocs\\POS\\index.php(596): Controllers\\UserController->__construct()\n#3 {main}"}
+[2025-09-24 01:51:08] INFO: Test message 
+[2025-09-24 01:51:08] ERROR: Uncaught Exception {"message":"Class \"Database\" not found","file":"C:\\xampp\\htdocs\\POS\\test.php","line":22,"trace":"#0 {main}"}
+[2025-09-24 01:51:17] INFO: Test message 
+[2025-09-24 01:51:17] ERROR: Uncaught Exception {"message":"Class \"Database\" not found","file":"C:\\xampp\\htdocs\\POS\\test.php","line":22,"trace":"#0 {main}"}
+[2025-09-24 01:56:24] INFO: Test message 
+[2025-09-24 01:56:24] ERROR: Uncaught Exception {"message":"Class \"Models\\Config\" not found","file":"C:\\xampp\\htdocs\\POS\\models\\Database.php","line":17,"trace":"#0 C:\\xampp\\htdocs\\POS\\models\\Database.php(46): Models\\Database->__construct()\n#1 C:\\xampp\\htdocs\\POS\\test.php(22): Models\\Database::getInstance()\n#2 {main}"}
+[2025-09-24 01:57:12] INFO: Test message 
+[2025-09-24 01:57:12] INFO: Database connection established 
+[2025-09-24 01:57:24] INFO: Test message 
+[2025-09-24 01:57:24] INFO: Database connection established 
+[2025-09-24 01:59:55] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:00:53] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:01:27] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:01:57] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:03:43] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:04:12] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 02:04:59] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 07:05:58] INFO: Database connection established 
+[2025-09-24 02:06:24] ERROR: PHP Error {"severity":2,"message":"Undefined array key \"REQUEST_METHOD\"","file":"C:\\xampp\\htdocs\\POS\\utils\\CSRFProtection.php","line":30}
+[2025-09-24 07:06:44] INFO: Database connection established 
+[2025-09-24 07:09:27] INFO: Database connection established 
+[2025-09-24 07:09:52] INFO: Database connection established 
+[2025-09-24 07:10:10] INFO: Database connection established 
+[2025-09-24 07:10:21] INFO: Database connection established 
+[2025-09-24 07:10:42] INFO: Database connection established 
+[2025-09-24 07:12:12] INFO: Database connection established 
+[2025-09-24 07:14:39] INFO: Database connection established 
+[2025-09-24 07:14:42] INFO: Database connection established 
+[2025-09-24 07:14:48] INFO: Database connection established 
+[2025-09-24 07:15:51] INFO: Database connection established 
+[2025-09-24 07:17:08] INFO: Database connection established 
+[2025-09-24 07:17:08] WARNING: Login validation failed {"errors":{"password":["El campo password debe tener al menos 8 caracteres"]}}
+[2025-09-24 07:17:21] INFO: Database connection established 
+[2025-09-24 07:17:22] INFO: User login successful {"user_id":1,"username":"Sebastian","role":"ADMIN","ip":"::1"}
+[2025-09-24 07:17:22] INFO: Database connection established 
+[2025-09-24 07:17:24] INFO: Database connection established 
+[2025-09-24 07:17:24] INFO: Database connection established 
+[2025-09-24 07:17:25] INFO: Database connection established 
+[2025-09-24 07:17:27] INFO: Database connection established 
+[2025-09-24 07:17:27] INFO: Database connection established 
+[2025-09-24 07:17:27] INFO: Database connection established 
+[2025-09-24 07:17:27] INFO: Database connection established 
+[2025-09-24 07:17:28] INFO: Database connection established 
+[2025-09-24 07:17:30] INFO: Database connection established 
+[2025-09-24 07:17:32] INFO: Database connection established 
+[2025-09-24 07:21:58] INFO: Database connection established 
+[2025-09-24 07:23:34] INFO: Database connection established 
+[2025-09-24 07:24:05] INFO: Database connection established 
+[2025-09-24 07:24:36] INFO: Database connection established 
+[2025-09-24 07:26:36] INFO: Database connection established 
+[2025-09-24 07:26:44] INFO: Database connection established 
+[2025-09-24 07:26:44] INFO: User login successful {"user_id":1,"username":"Sebastian","role":"ADMIN","ip":"::1"}
+[2025-09-24 07:26:44] INFO: Database connection established 
+[2025-09-24 07:26:44] INFO: Database connection established 
+[2025-09-24 07:26:46] INFO: Database connection established 
+[2025-09-24 07:26:46] INFO: Database connection established 
+[2025-09-24 07:26:48] INFO: Database connection established 
+[2025-09-24 07:26:48] INFO: Database connection established 
+[2025-09-24 07:26:50] INFO: Database connection established 
+[2025-09-24 07:29:17] INFO: Database connection established 
+[2025-09-24 07:29:42] INFO: Database connection established 
+[2025-09-24 07:30:27] INFO: Database connection established 
+[2025-09-24 07:30:27] INFO: Database connection established 
+[2025-09-24 07:30:29] INFO: Database connection established 
+[2025-09-24 07:30:29] INFO: Database connection established 
+[2025-09-24 07:30:31] INFO: Database connection established 
+[2025-09-24 07:30:31] INFO: Database connection established 
+[2025-09-24 07:30:32] INFO: Database connection established 
+[2025-09-24 07:30:32] INFO: Database connection established 
+[2025-09-24 07:30:34] INFO: Database connection established 
+[2025-09-24 07:30:34] INFO: Database connection established 
