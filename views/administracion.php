@@ -48,12 +48,18 @@
         <div class="settings-grid">
             <div class="setting-item">
                 <label class="setting-label">Nombre del negocio</label>
-                <input class="setting-input" placeholder="Mi Restaurante">
+                <input class="setting-input" id="businessName" placeholder="Mi Restaurante">
             </div>
             <div class="setting-item">
                 <label class="setting-label">IVA (%)</label>
-                <input class="setting-input" type="number" value="19">
+                <input class="setting-input" id="taxRate" type="number" value="19" min="0" max="100">
             </div>
+        </div>
+        <div class="settings-actions">
+            <button class="btn-primary" id="btnSaveSettings">
+                <span class="btn-icon">💾</span>
+                Guardar
+            </button>
         </div>
         
         <div class="users-section">

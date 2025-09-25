@@ -13,6 +13,69 @@ spl_autoload_register(function ($class) {
 use Controllers\UserController;
 use Models\Database;
 
+// Endpoints para configuración del sistema (al inicio para evitar conflictos)
+if (isset($_GET['admin_api']) && $_GET['admin_api'] === 'settings') {
+    header('Content-Type: application/json; charset=utf-8');
+    
+    try {
+        $db = (new Models\Database())->getConnection();
+        $stmt = $db->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('business_name', 'tax_rate')");
+        
+        $settings = [
+            'business_name' => 'Mi Restaurante',
+            'tax_rate' => '19'
+        ];
+        
+        while ($row = $stmt->fetch()) {
+            if ($row['setting_key'] === 'business_name') {
+                $settings['business_name'] = $row['setting_value'] ?: 'Mi Restaurante';
+            } elseif ($row['setting_key'] === 'tax_rate') {
+                $settings['tax_rate'] = $row['setting_value'] ?: '19';
+            }
+        }
+        
+        echo json_encode([
+            'success' => true, 
+            'settings' => $settings
+        ]);
+    } catch (Exception $e) {
+        echo json_encode([
+            'success' => false, 
+            'message' => 'Error cargando configuración: ' . $e->getMessage()
+        ]);
+    }
+    exit;
+}
+
+if (isset($_POST['admin_action']) && $_POST['admin_action'] === 'update_settings') {
+    header('Content-Type: application/json; charset=utf-8');
+    
+    $businessName = trim($_POST['business_name'] ?? '');
+    $taxRate = floatval($_POST['tax_rate'] ?? 19);
+    
+    if (empty($businessName)) {
+        echo json_encode(['success' => false, 'message' => 'El nombre del negocio es requerido']);
+        exit;
+    }
+    
+    try {
+        $db = (new Models\Database())->getConnection();
+        
+        // Actualizar nombre del negocio
+        $stmt = $db->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('business_name', ?) ON DUPLICATE KEY UPDATE setting_value = ?");
+        $stmt->execute([$businessName, $businessName]);
+        
+        // Actualizar tasa de IVA
+        $stmt = $db->prepare("INSERT INTO settings (setting_key, setting_value) VALUES ('tax_rate', ?) ON DUPLICATE KEY UPDATE setting_value = ?");
+        $stmt->execute([$taxRate, $taxRate]);
+        
+        echo json_encode(['success' => true, 'message' => 'Configuración actualizada exitosamente']);
+    } catch (Exception $e) {
+        echo json_encode(['success' => false, 'message' => 'Error guardando configuración: ' . $e->getMessage()]);
+    }
+    exit;
+}
+
 // Endpoint mínimo para la UI POS (categorías y productos activos)
 if (isset($_GET['pos_api']) && $_GET['pos_api'] === 'bootstrap') {
     header('Content-Type: application/json; charset=utf-8');
@@ -466,6 +529,7 @@ if (isset($_POST['admin_action'])) {
     exit;
 }
 
+
 // Endpoint para procesar venta
 if (isset($_POST['pos_action']) && $_POST['pos_action'] === 'process_sale') {
     header('Content-Type: application/json; charset=utf-8');
@@ -479,12 +543,25 @@ if (isset($_POST['pos_action']) && $_POST['pos_action'] === 'process_sale') {
         $paymentMethod = $_POST['payment_method'] ?? 'CASH';
         $items = json_decode($_POST['items'], true);
         
+        // Obtener tasa de IVA de la configuración
+        $taxRate = 19; // Valor por defecto
+        try {
+            $stmt = $db->prepare("SELECT setting_value FROM settings WHERE setting_key = 'tax_rate'");
+            $stmt->execute();
+            $result = $stmt->fetch();
+            if ($result) {
+                $taxRate = floatval($result['setting_value']) ?: 19;
+            }
+        } catch (Exception $e) {
+            // Usar valor por defecto si hay error
+        }
+        
         // Calcular totales
         $subtotal = 0;
         foreach ($items as $item) {
             $subtotal += $item['price'] * $item['quantity'];
         }
-        $tax = $subtotal * 0.19; // IVA 19% (solo informativo)
+        $tax = $subtotal * ($taxRate / 100); // IVA configurable (solo informativo)
         $total = $subtotal; // El total es igual al subtotal (precios ya incluyen IVA)
         
         // Generar código de pedido

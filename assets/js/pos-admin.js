@@ -754,8 +754,93 @@
     await saveProduct(formData);
   });
 
+  // Funciones para configuración
+  async function loadSettings() {
+    try {
+      const response = await fetch('?admin_api=settings');
+      const data = await response.json();
+      
+      if (data.success && data.settings) {
+        const businessNameInput = document.getElementById('businessName');
+        const taxRateInput = document.getElementById('taxRate');
+        
+        if (businessNameInput) {
+          businessNameInput.value = data.settings.business_name || 'Mi Restaurante';
+        }
+        if (taxRateInput) {
+          taxRateInput.value = data.settings.tax_rate || '19';
+        }
+      }
+    } catch (error) {
+      console.error('Error cargando configuración:', error);
+      // Cargar valores por defecto si hay error
+      const businessNameInput = document.getElementById('businessName');
+      const taxRateInput = document.getElementById('taxRate');
+      
+      if (businessNameInput) {
+        businessNameInput.value = 'Mi Restaurante';
+      }
+      if (taxRateInput) {
+        taxRateInput.value = '19';
+      }
+    }
+  }
+
+  async function saveSettings() {
+    const businessName = document.getElementById('businessName').value;
+    const taxRate = document.getElementById('taxRate').value;
+    
+    if (!businessName.trim()) {
+      alert('El nombre del negocio es requerido');
+      return;
+    }
+    
+    if (taxRate < 0 || taxRate > 100) {
+      alert('El IVA debe estar entre 0 y 100');
+      return;
+    }
+    
+    try {
+      const formData = new FormData();
+      formData.append('admin_action', 'update_settings');
+      formData.append('business_name', businessName);
+      formData.append('tax_rate', taxRate);
+      
+      const response = await fetch('', {
+        method: 'POST',
+        body: formData
+      });
+      
+      const data = await response.json();
+      
+      if (data.success) {
+        alert('Configuración guardada exitosamente');
+        console.log('Configuración guardada:', { businessName, taxRate });
+      } else {
+        alert('Error al guardar configuración: ' + (data.message || 'Error desconocido'));
+      }
+    } catch (error) {
+      console.error('Error guardando configuración:', error);
+      alert('Error al guardar configuración: ' + error.message);
+    }
+  }
+
+  // Event listeners para configuración
+  document.addEventListener('click', (e) => {
+    if (e.target.id === 'btnSaveSettings') {
+      saveSettings();
+    }
+  });
+
   // Initialize
   loadCategories();
+  
+  // Cargar configuración cuando se muestre la pestaña de configuración
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.admin-tab[data-tab="settings"]')) {
+      loadSettings();
+    }
+  });
   
   // Set initial indicator position
   setTimeout(() => {

@@ -177,20 +177,23 @@ function showReceiptModal(orderCode) {
 
 async function loadReceiptData(orderCode) {
     try {
+        console.log('Cargando recibo para código:', orderCode);
         const response = await fetch(`?action=receipt&code=${orderCode}`);
-        const html = await response.text();
         
-        // Extraer solo el contenido del recibo del HTML
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-        const receiptElement = doc.querySelector('.receipt');
-        
-        if (receiptElement) {
-            document.getElementById('receiptContent').innerHTML = receiptElement.outerHTML;
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
+        
+        const html = await response.text();
+        console.log('Respuesta del servidor:', html.substring(0, 500) + '...');
+        
+        // La respuesta ahora es solo el HTML del recibo
+        document.getElementById('receiptContent').innerHTML = html;
+        console.log('Recibo cargado exitosamente');
+        
     } catch (error) {
         console.error('Error al cargar el comprobante:', error);
-        document.getElementById('receiptContent').innerHTML = '<p>Error al cargar el comprobante</p>';
+        document.getElementById('receiptContent').innerHTML = `<p>Error al cargar el comprobante: ${error.message}</p>`;
     }
 }
 

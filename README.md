@@ -1,4 +1,4 @@
-# Sistema POS (Point of Sale)
+git branch -M main# Sistema POS (Point of Sale)
 
 Un sistema de punto de venta completo desarrollado con PHP, JavaScript y MySQL, diseñado para restaurantes y comercios.
 
